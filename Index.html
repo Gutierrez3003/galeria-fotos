@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria de Fotos - Responsiva</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🖼️ Galeria de Fotos</h1>
+            <div class="filtros">
+                <button class="filtro ativo" onclick="filtrarFotos('todas')">Todas</button>
+                <button class="filtro" onclick="filtrarFotos('natureza')">Natureza</button>
+                <button class="filtro" onclick="filtrarFotos('cidade')">Cidade</button>
+                <button class="filtro" onclick="filtrarFotos('pessoas')">Pessoas</button>
+            </div>
+            <p class="stats">📸 <span id="totalFotos">12</span> fotos | ❤️ <span id="favoritos">0</span> favoritos</p>
+        </header>
+
+        <!-- Grid de Fotos -->
+        <div id="gridFotos" class="grid-fotos"></div>
+
+        <!-- Botão Carregar Mais -->
+        <button id="btnMais" class="btn-carregar" onclick="carregarMais()">+ Carregar Mais</button>
+    </div>
+
+    <!-- Modal Lightbox -->
+    <div id="modal" class="modal">
+        <div class="modal-conteudo">
+            <span class="fechar" onclick="fecharModal()">&times;</span>
+            <img id="imgModal" class="img-modal">
+            <div class="modal-nav">
+                <button id="prev" onclick="fotoAnterior()">❮</button>
+                <span id="infoModal">1 / 12</span>
+                <button id="next" onclick="fotoProxima()">❯</button>
+            </div>
+            <button class="btn-favorito" id="btnFavorito">❤️ Adicionar aos Favoritos</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
